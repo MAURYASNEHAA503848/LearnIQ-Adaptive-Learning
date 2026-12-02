@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Choose a subject{% endblock %}{% block content %}
+<div class="page-head"><div><div class="eyebrow">ADAPTIVE ASSESSMENT</div><h1>Choose your subject.</h1><p class="muted">Start with an easy question. The system adapts as you answer.</p></div><div class="pill">8 questions · ~5 minutes</div></div>
+<div class="subject-grid">{% for s in subjects %}<article class="subject-card"><div class="subject-symbol">{{ loop.index }}</div><div class="eyebrow">SUBJECT 0{{ loop.index }}</div><h2>{{ s }}</h2><p>Test your understanding with an adaptive set of multiple-choice questions.</p><div class="subject-meta"><span>Easy → Medium → Hard</span><span>8 MCQs</span></div><a class="btn primary full" href="{{ url_for('start_test', subject=s) }}">Start assessment →</a></article>{% endfor %}</div>
+<div class="info-strip"><span>✦</span><div><b>How adaptive testing works</b><p>Correct answer? The next question gets more challenging. Incorrect answer? The system adjusts to a more comfortable level.</p></div></div>
+{% endblock %}

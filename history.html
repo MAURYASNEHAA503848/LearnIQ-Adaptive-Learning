@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Test history{% endblock %}{% block content %}
+<div class="page-head"><div><div class="eyebrow">YOUR PROGRESS</div><h1>Test history</h1><p class="muted">Every attempt is a step forward.</p></div><a class="btn primary" href="{{ url_for('subjects') }}">New test →</a></div>
+<section class="panel">{% if rows %}<div class="table-wrap"><table><tr><th>Subject</th><th>Score</th><th>Percentage</th><th>Level</th><th>Focus area</th><th>Date</th></tr>{% for r in rows %}<tr><td>{{ r.subject }}</td><td>{{ r.score }}/{{ r.total }}</td><td><b>{{ r.percentage }}%</b></td><td><span class="tag">{{ r.level }}</span></td><td>{{ r.weak_topic }}</td><td>{{ r.created_at }}</td></tr>{% endfor %}</table></div>{% else %}<div class="empty"><h3>No tests yet</h3><p>Your completed tests will appear here.</p><a class="btn primary" href="{{ url_for('subjects') }}">Take your first test</a></div>{% endif %}</section>
+{% endblock %}

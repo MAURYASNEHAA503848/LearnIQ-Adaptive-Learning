@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Admin panel{% endblock %}{% block content %}
+<div class="page-head"><div><div class="eyebrow">ADMINISTRATION</div><h1>Platform control room.</h1><p class="muted">Manage learners and the question bank.</p></div><span class="pill">Administrator</span></div>
+<div class="admin-grid"><section class="panel"><div class="eyebrow">ADD A QUESTION</div><h2>Question bank</h2><form method="post" action="{{ url_for('add_question') }}" class="admin-form">
+<label>Subject</label><select name="subject">{% for s in ["Python","Computer Networks","Database Management"] %}<option>{{ s }}</option>{% endfor %}</select>
+<label>Difficulty</label><select name="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select>
+<label>Question</label><textarea name="question" required></textarea>
+<div class="two-input"><div><label>Option A</label><input name="a" required></div><div><label>Option B</label><input name="b" required></div><div><label>Option C</label><input name="c" required></div><div><label>Option D</label><input name="d" required></div></div>
+<label>Correct option</label><select name="answer"><option value="1">A</option><option value="2">B</option><option value="3">C</option><option value="4">D</option></select>
+<label>Explanation</label><textarea name="explanation" required></textarea><button class="btn primary">Add question +</button></form></section>
+<section class="panel"><div class="eyebrow">REGISTERED LEARNERS</div><h2>{{ users|length }} accounts</h2>{% for u in users %}<div class="admin-row"><div><b>{{ u.name }}</b><small>{{ u.email }}</small></div><span class="tag">{{ u.role }}</span></div>{% endfor %}</section></div>
+<section class="panel admin-table"><div class="eyebrow">QUESTION BANK</div><h2>{{ questions|length }} questions available</h2><div class="table-wrap"><table><tr><th>Subject</th><th>Difficulty</th><th>Question</th><th>Action</th></tr>{% for q in questions %}<tr><td>{{ q.subject }}</td><td>{{ q.difficulty }}</td><td>{{ q.question }}</td><td><form method="post" action="{{ url_for('delete_question',qid=q.id) }}" onsubmit="return confirm('Delete this question?')"><button class="delete-btn">Delete</button></form></td></tr>{% endfor %}</table></div></section>
+{% endblock %}

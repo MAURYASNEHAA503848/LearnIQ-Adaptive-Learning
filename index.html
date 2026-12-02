@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Smarter learning{% endblock %}
+{% block content %}
+<section class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow"><span class="pulse"></span> PERSONALIZED LEARNING, POWERED BY INTELLIGENCE</div>
+  <h1>Every learner is different.<br><em>Your learning should be too.</em></h1>
+  <p class="lead">An adaptive examination platform that adjusts question difficulty to your performance, finds learning gaps, and creates a practical study plan.</p>
+  <div class="hero-actions"><a class="btn primary" href="{{ url_for('register') }}">Start learning <span>→</span></a><a class="btn secondary" href="{{ url_for('login') }}">Sign in</a></div>
+  <div class="trust-row"><span>✓ Adaptive MCQs</span><span>✓ Instant feedback</span><span>✓ Personal study plan</span></div>
+ </div>
+ <div class="hero-visual">
+  <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+  <div class="visual-card">
+   <div class="visual-top"><span class="mini-dot"></span> YOUR LEARNING SNAPSHOT <span class="live">LIVE</span></div>
+   <div class="visual-score"><div><small>Learning momentum</small><strong>+24%</strong></div><div class="score-icon">↗</div></div>
+   <div class="bars"><i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:95%"></i></div>
+   <div class="visual-bottom"><span>Week 01</span><span>Week 07</span></div>
+   <div class="recommend"><div class="recommend-icon">✦</div><div><b>AI recommendation</b><small>Practice medium-level questions next</small></div></div>
+  </div>
+  <div class="floating f1">✦ Adaptive engine</div><div class="floating f2">◎ Skill insights</div>
+ </div>
+</section>
+<section class="section">
+ <div class="section-heading"><div class="eyebrow">THE LEARNING LOOP</div><h2>Not just a test. A smarter way forward.</h2><p>LearnIQ responds to your performance instead of giving every student the same experience.</p></div>
+ <div class="feature-grid">
+  <article class="feature"><div class="feature-icon lavender">◈</div><h3>Adaptive assessment</h3><p>Question difficulty changes based on whether your previous answer was correct.</p></article>
+  <article class="feature"><div class="feature-icon mint">⌁</div><h3>Learning intelligence</h3><p>Fuzzy-style performance evaluation identifies your current learning level.</p></article>
+  <article class="feature"><div class="feature-icon peach">✧</div><h3>Personal study plan</h3><p>Get a focused five-day plan based on your latest test performance.</p></article>
+ </div>
+</section>
+<section class="bottom-cta"><div><div class="eyebrow">YOUR NEXT STEP STARTS HERE</div><h2>Make every attempt count.</h2><p>Take a short adaptive test and see how the platform responds to you.</p></div><a class="btn light" href="{{ url_for('register') }}">Create free account →</a></section>
+{% endblock %}

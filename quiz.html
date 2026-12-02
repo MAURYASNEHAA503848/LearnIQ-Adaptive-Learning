@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Adaptive test{% endblock %}{% block content %}
+<div class="quiz-shell"><div class="quiz-top"><a href="{{ url_for('subjects') }}" class="back-link">← Exit test</a><span class="pill">{{ subject }}</span><span class="muted">Question {{ step }} of {{ total }}</span></div>
+<div class="progress-track"><div class="progress-fill" style="width:{{ (step/total)*100 }}%"></div></div>
+<div class="quiz-card"><div class="quiz-meta"><span class="eyebrow">QUESTION {{ "%02d"|format(step) }}</span><span class="difficulty {{ difficulty|lower }}">{{ difficulty }} level</span></div><h1>{{ q.question }}</h1><p class="muted">Choose the best answer below.</p>
+<form method="post" id="answerForm"><input type="hidden" name="question_id" value="{{ q.id }}"><div class="options">{% for option in [q.a,q.b,q.c,q.d] %}<label class="option"><input type="radio" name="answer" value="{{ loop.index }}" required><span class="option-letter">{{ ["A","B","C","D"][loop.index0] }}</span><span>{{ option }}</span><span class="option-check">✓</span></label>{% endfor %}</div><button class="btn primary full" type="submit">Submit answer & continue →</button></form>
+<div class="quiz-foot"><span>✦ Adaptive engine is active</span><span>Current level: {{ difficulty }}</span></div></div></div>
+{% endblock %}
